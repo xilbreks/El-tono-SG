@@ -156,7 +156,7 @@ export class ReporteCobranzaComponent {
     // Obtener tareas con cobranza
     this.generando = true;
     const tareas = await this.appService.tareasPorCobranzaRangoFecha(fechaInicio, fechaFinal);
-    console.log(tareas);
+    // console.log(tareas);
 
     // Obtener datos economicos de los expedientes
     const tareasConEconomia: TareaConPagos[] = await Promise.all(

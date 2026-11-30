@@ -39,6 +39,7 @@ import { ReporteComunicacionComponent } from './reporte-comunicacion/reporte-com
 import { ReporteCobranzaComponent } from './reporte-cobranza/reporte-cobranza.component';
 import { ReporteTareasComponent } from './reporte-tareas/reporte-tareas.component';
 import { ReporteExpedientesComponent } from './reporte-expedientes/reporte-expedientes.component';
+import { ReporteAbonosComponent } from './reporte-abonos/reporte-abonos.component';
 
 const routes: Routes = [
   // ── Ruta raíz → redirige al login ───────────────────────
@@ -131,7 +132,8 @@ const routes: Routes = [
       },
       {
         path: 'pagos-honorarios',
-        component: PagosHonorariosComponent
+        // component: PagosHonorariosComponent
+        component: ReporteAbonosComponent
       },
       {
         path: 'expedientes-updater',
