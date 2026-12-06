@@ -60,7 +60,9 @@ export class TareoSupervisorComponent {
     if (rol != 'lider') return;
 
     // console.log('con rol de: ', rol, 'del area: ', area);
-    this.usuarios = await this.appService.usuariosAsistentes(area)
+    const asistentes = await this.appService.usuariosAsistentes(area);
+    const lideres = await this.appService.usuariosLideres(area);
+    this.usuarios = [...asistentes, ...lideres].filter(a => a.nick != 'lizbet-silva');
     // console.log(this.usuarios)
   }
 
@@ -71,10 +73,16 @@ export class TareoSupervisorComponent {
     let fecha = this.fcFecha.value;
     let idUsuario = this.fcUsuario.value;
     const idTareo = `${fecha}-${idUsuario}`;
+    // console.log(idTareo)
     
     const tareo = await this.appService.tareo(idTareo);
+
+    // console.log('hola?', tareo)
     this.tareos = [];
-    if (!tareo) return;
+    if (!tareo) {
+      this.cargando = false;
+      return;
+    } 
     this.tareos.push(tareo);
 
     this.cargando = false;

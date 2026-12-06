@@ -202,7 +202,7 @@ export class AppService {
     );
   }
 
-  // A.8 - Listado de usuario asistentes de un departamento SNAPSHOT
+  // A.8.A - Listado de usuario asistentes de un departamento SNAPSHOT
 
   async usuariosAsistentes(departamento: string): Promise<Usuario[]> {
     const usuariosRef = collection(this.db, 'usuarios');
@@ -210,6 +210,36 @@ export class AppService {
       where('esActivo', '==', true),
       where('departamento', '==', departamento),
       where('rol', '==', 'asistente'),
+      orderBy('nombre', 'asc')
+    );
+
+    try {
+      const snapshot = await getDocs(q);
+
+      if (snapshot.empty) return [];
+
+      return snapshot.docs
+        .map((doc: QueryDocumentSnapshot) => {
+          return {
+            // id: doc.id,
+            ...doc.data()
+          } as Usuario;
+        })
+
+    } catch (error) {
+      console.log('Error obteniendo asistentes', error);
+      return [];
+    }
+  }
+
+  // A.8.B - Listado de usuario lideres de un departamento SNAPSHOT
+
+  async usuariosLideres(departamento: string): Promise<Usuario[]> {
+    const usuariosRef = collection(this.db, 'usuarios');
+    const q = query(usuariosRef,
+      where('esActivo', '==', true),
+      where('departamento', '==', departamento),
+      where('rol', '==', 'lider'),
       orderBy('nombre', 'asc')
     );
 
