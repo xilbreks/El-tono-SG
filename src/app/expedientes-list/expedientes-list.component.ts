@@ -35,19 +35,11 @@ export class ExpedientesListComponent implements AfterViewInit, OnInit {
   carpetas: Expediente[] = [];
   curadurias: Expediente[] = [];
 
-  usuario$: Observable<any | null>;
-  descargando: boolean = false;
-  timestampUltimaDescarga: number = 9999999999999;
-  fechaUltimaDescarga: string = '9999-01-01';
-  habilitarDescarga: boolean = false;
-  textoBotonDescarga: string = 'cargando...';
-
   constructor(
     private service: AppService,
     private route: ActivatedRoute,
     private router: Router,
   ) {
-    this.usuario$ = service.usuario$;
   }
 
   async ngOnInit() {

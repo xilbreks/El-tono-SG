@@ -86,7 +86,7 @@ export class ReporteExpedientesComponent implements OnInit {
         "Casacion": expediente['numeroCasacion'],
         "Sala casacion": expediente['salaCasacion'],
         "Depurado": expediente['estado'] == 'FINALIZADO' ? 'Si' : null,
-        "Motivo": expediente['motivoFinalizacion']
+        "Motivo": expediente['motivoFinalizacion'],
       });
     });
 
@@ -200,6 +200,8 @@ export class ReporteExpedientesComponent implements OnInit {
             "Monto cancelado": pagos == 0 ? null : pagos,
             "Último pago": ultimoPago,
             "Fecha ultimo pago": fechaPago,
+            "Depurado": expediente['estado'] == 'FINALIZADO' ? 'Si' : null,
+            "Motivo": expediente['motivoFinalizacion'],
           };
         })
       );
