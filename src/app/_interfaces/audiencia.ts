@@ -1,15 +1,17 @@
 export interface Audiencia {
-    idaudiencia: string;
-    sexpediente: string;
-    sespecialidad: string;
-    sdemandante: string;
-    sdemandado: string;
-    sfecha: string;
-    shora: string;
-    stipo: string;
-    sencargados: string;    // Abogado
-    sasistente: string;
-    surl: string;
+    idExpediente: string;
+    idAudiencia: string;
+    url: string;
+    tipo: string;
+    fecha: string;
+    abogado: string;
+    asistente: string;
+    hora: string;
+    especialidad: string;
+    demandante: string;
+    demandado: string;
+    numeroExpediente: string;
+    fechaRegistro: number;
 
     // Solo para vistas
     sfechauser?: string;

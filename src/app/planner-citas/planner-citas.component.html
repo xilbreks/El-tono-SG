@@ -52,7 +52,7 @@
         <tbody>
           @for (cita of lstCitas; track cita) {
             <tr>
-              <td [ngClass]="{'table-primary': today == cita.sfecha}">
+              <td [ngClass]="{'table-primary': today == cita.fecha}">
                 <!-- {{cita.sfechauser}} -->
                 <div>
                   {{cita.nombreDia}},
@@ -65,20 +65,20 @@
                 <ul>
                   <li>
                     AREA:
-                    <span class="tipo-audiencia {{cita.sespecialidad}}">
-                      {{cita.sespecialidad}}
+                    <span class="tipo-audiencia {{cita.especialidad}}">
+                      {{cita.especialidad}}
                     </span>
                   </li>
                 <li>
                   CLIENTE:
                   <span>
-                    {{cita.scliente}}
+                    {{cita.cliente}}
                   </span>
                 </li>
                 <li>
                   EXP:
                   <span>
-                    <a [routerLink]="'/expediente/'+cita.sexpediente">{{cita.sexpediente}}
+                    <a [routerLink]="'/expediente/'+cita.numeroExpediente">{{cita.numeroExpediente}}
                     </a>
                   </span>
                 </li>
@@ -87,25 +87,25 @@
             <td>
               <ul>
                 <li>
-                  Hora: {{cita.shora}}
+                  Hora: {{cita.hora}}
                 </li>
                 <li>
-                  Cita: {{cita.stipo}}
+                  Cita: {{cita.tipo}}
                 </li>
                 <li>
-                  Encargados: {{cita.sencargados}}
+                  Encargados: {{cita.encargados}}
                 </li>
                 <li>
-                  Tema a tratar: {{cita.stema}}
+                  Tema a tratar: {{cita.tema}}
                 </li>
               </ul>
             </td>
             <td class="hover-cell">
               <span class="cell-text">
-                {{cita.sacuerdos}}
+                {{cita.acuerdos}}
               </span>
               <button class="hover-button"
-                (click)="openModalAcuerdos(cita.idcita, cita.sacuerdos, editAcuerdosModal)">
+                (click)="openModalAcuerdos(cita.idCita, cita.acuerdos, editAcuerdosModal)">
                 Editar
               </button>
             </td>

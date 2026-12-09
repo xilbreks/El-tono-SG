@@ -59,13 +59,13 @@ export class PlannerAudienciaItemComponent implements OnInit {
   // Abrir Modal de editar
   abrirModalEditar(audiencia: Audiencia, content: TemplateRef<any>) {
     this.frmEditAudience.setValue({
-      idaudiencia: audiencia.idaudiencia,
-      sfecha: audiencia.sfecha,
-      shora: audiencia.shora,
-      stipo: audiencia.stipo,
-      sencargados: audiencia.sencargados,
-      sasistente: audiencia.sasistente ? audiencia.sasistente : null,
-      surl: audiencia.surl,
+      idaudiencia: audiencia.idAudiencia,
+      sfecha: audiencia.fecha,
+      shora: audiencia.hora,
+      stipo: audiencia.tipo,
+      sencargados: audiencia.abogado,
+      sasistente: audiencia.asistente,
+      surl: audiencia.url,
     })
 
     this.modalService.open(content, {
@@ -82,12 +82,12 @@ export class PlannerAudienciaItemComponent implements OnInit {
     let idaudiencia = this.frmEditAudience.value['idaudiencia'];
 
     let payload = {
-      sfecha: this.frmEditAudience.value['sfecha'],
-      shora: this.frmEditAudience.value['shora'],
-      stipo: this.frmEditAudience.value['stipo'].trim(),
-      sencargados: this.frmEditAudience.value['sencargados'].trim(),
-      sasistente: this.frmEditAudience.value['sasistente'].trim(),
-      surl: this.frmEditAudience.value['surl'].trim(),
+      fecha: this.frmEditAudience.value['sfecha'],
+      hora: this.frmEditAudience.value['shora'],
+      tipo: this.frmEditAudience.value['stipo'].trim(),
+      abogado: this.frmEditAudience.value['sencargados'].trim(),
+      asistente: this.frmEditAudience.value['sasistente'].trim(),
+      url: this.frmEditAudience.value['surl'].trim(),
     }
 
     // console.log('actualizacion de audiencia', payload)
@@ -96,10 +96,10 @@ export class PlannerAudienciaItemComponent implements OnInit {
 
     // Detecion de enlace meet en el url
     const regexMeet = /meet\.google\.com\/[a-z]{3}-{0,1}[a-z]{4}-{0,1}[a-z]{3}/i;
-    let prefijo = payload.surl;
+    let prefijo = payload.url;
     let cuerpo = '';
     let sufijo = '';
-    const texto: string = payload.surl;
+    const texto: string = payload.url;
     const enlace: RegExpMatchArray | null = texto.match(regexMeet);
 
     // Existe link

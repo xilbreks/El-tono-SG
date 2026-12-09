@@ -789,11 +789,11 @@ export class AppService {
 
   // H.1 - Listar las citas de un expediente
 
-  async citasPorExpediente(numero: string): Promise<Cita[]> {
+  async citasPorExpediente(idExpediente: string): Promise<Cita[]> {
     const ref = collection(this.db, 'citas');
     const q = query(ref,
-      where('sexpediente', '==', numero),
-      orderBy('idcita', 'desc'),
+      where('idExpediente', '==', idExpediente),
+      orderBy('fecha', 'desc'),
       limit(10)
     )
 
@@ -810,17 +810,17 @@ export class AppService {
           } as Cita;
         })
         .map(cita => {
-          let sDay = cita.sfecha.slice(8, 10);
-          let sMonth = cita.sfecha.slice(5, 7);
-          let sYear = cita.sfecha.slice(0, 4);
+          let sDay = cita.fecha.slice(8, 10);
+          let sMonth = cita.fecha.slice(5, 7);
+          let sYear = cita.fecha.slice(0, 4);
           return {
             ...cita,
             sfechauser: sDay + '/' + sMonth + '/' + sYear,
           }
         })
         .sort((a, b) => {
-          let sfecha1 = a.sfecha + '-' + a.shora;
-          let sfecha2 = b.sfecha + '-' + b.shora;
+          let sfecha1 = a.fecha + '-' + a.hora;
+          let sfecha2 = b.fecha + '-' + b.hora;
           return sfecha1 > sfecha2 ? -1 : 1;
         });
 
@@ -877,8 +877,8 @@ export class AppService {
   async citasPorRangoFecha(inicio: string, final: string): Promise<Cita[]> {
     const ref = collection(this.db, 'citas');
     const q = query(ref,
-      where('sfecha', '>=', inicio),
-      where('sfecha', '<=', final),
+      where('fecha', '>=', inicio),
+      where('fecha', '<=', final),
     )
 
     try {
@@ -894,14 +894,14 @@ export class AppService {
           } as Cita;
         })
         .map(cita => {
-          let sDay = cita.sfecha.slice(8, 10);
-          let sMonth = cita.sfecha.slice(5, 7);
-          let sYear = cita.sfecha.slice(0, 4);
+          let sDay = cita.fecha.slice(8, 10);
+          let sMonth = cita.fecha.slice(5, 7);
+          let sYear = cita.fecha.slice(0, 4);
 
           // Colocar nombre a los dias y el mes
           let dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
           let meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
-          let fecha = new Date(`${cita.sfecha}T00:00`);
+          let fecha = new Date(`${cita.fecha}T00:00`);
           let numeroDiaSemana = fecha.getUTCDay();
           let numeroMes = fecha.getMonth();
           let nombreDia = dias[numeroDiaSemana];
@@ -910,14 +910,14 @@ export class AppService {
           return {
             ...cita,
             sfechauser: sDay + '/' + sMonth + '/' + sYear,
-            scliente: cita.scliente.toUpperCase(),
+            scliente: cita.cliente.toUpperCase(),
             nombreDia,
             numeroDia: sDay,
             nombreMes,
           }
         }).sort((a, b) => {
-          let sfecha1 = a.sfecha + '-' + a.shora;
-          let sfecha2 = b.sfecha + '-' + b.shora;
+          let sfecha1 = a.fecha + '-' + a.hora;
+          let sfecha2 = b.fecha + '-' + b.hora;
           return sfecha1 < sfecha2 ? -1 : 1;
         });
 
@@ -929,11 +929,11 @@ export class AppService {
 
   // I.1 - Listar Audiencias
 
-  async audienciasPorExpediente(numero: string): Promise<Audiencia[]> {
+  async audienciasPorExpediente(idExpediente: string): Promise<Audiencia[]> {
     const ref = collection(this.db, 'audiencias');
     const q = query(ref,
-      where('sexpediente', '==', numero),
-      orderBy('sfecha', 'desc'),
+      where('idExpediente', '==', idExpediente),
+      orderBy('fecha', 'desc'),
       limit(10),
     )
 
@@ -950,17 +950,17 @@ export class AppService {
           } as Audiencia;
         })
         .map(cita => {
-          let sDay = cita.sfecha.slice(8, 10);
-          let sMonth = cita.sfecha.slice(5, 7);
-          let sYear = cita.sfecha.slice(0, 4);
+          let sDay = cita.fecha.slice(8, 10);
+          let sMonth = cita.fecha.slice(5, 7);
+          let sYear = cita.fecha.slice(0, 4);
           return {
             ...cita,
             sfechauser: sDay + '/' + sMonth + '/' + sYear,
           }
         })
         .sort((a, b) => {
-          let sfecha1 = a.sfecha + '-' + a.shora;
-          let sfecha2 = b.sfecha + '-' + b.shora;
+          let sfecha1 = a.fecha + '-' + a.hora;
+          let sfecha2 = b.fecha + '-' + b.hora;
           return sfecha1 > sfecha2 ? -1 : 1;
         });
 
@@ -1017,8 +1017,8 @@ export class AppService {
   async audienciasPorRangoFecha(inicio: string, final: string): Promise<Audiencia[]> {
     const ref = collection(this.db, 'audiencias');
     const q = query(ref,
-      where('sfecha', '>=', inicio),
-      where('sfecha', '<=', final)
+      where('fecha', '>=', inicio),
+      where('fecha', '<=', final)
     )
 
     try {
@@ -1035,16 +1035,16 @@ export class AppService {
         })
         .map(audiencia => {
           // Fecha mas legible
-          let sDay = audiencia.sfecha.slice(8, 10);
-          let sMonth = audiencia.sfecha.slice(5, 7);
-          let sYear = audiencia.sfecha.slice(0, 4);
+          let sDay = audiencia.fecha.slice(8, 10);
+          let sMonth = audiencia.fecha.slice(5, 7);
+          let sYear = audiencia.fecha.slice(0, 4);
 
           // Detecion de enlace meet en el url
           const regexMeet = /meet\.google\.com\/[a-z]{3}-{0,1}[a-z]{4}-{0,1}[a-z]{3}/i;
-          let prefijo = audiencia.surl;
+          let prefijo = audiencia.url;
           let cuerpo = '';
           let sufijo = '';
-          const texto: string = audiencia.surl;
+          const texto: string = audiencia.url;
           const enlace: RegExpMatchArray | null = texto.match(regexMeet);
 
           // Existe link
@@ -1059,7 +1059,7 @@ export class AppService {
           // Dia de la semana y mes del año
           let dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
           let meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
-          let fecha = new Date(`${audiencia.sfecha}T00:00`);
+          let fecha = new Date(`${audiencia.fecha}T00:00`);
           let numeroDiaSemana = fecha.getUTCDay();
           let numeroMes = fecha.getMonth();
           let nombreDia = dias[numeroDiaSemana];
@@ -1079,8 +1079,8 @@ export class AppService {
             numeroAnio,
           }
         }).sort((a, b) => {
-          let sfecha1 = a.sfecha + '-' + a.shora;
-          let sfecha2 = b.sfecha + '-' + b.shora;
+          let sfecha1 = a.fecha + '-' + a.hora;
+          let sfecha2 = b.fecha + '-' + b.hora;
           return sfecha1 < sfecha2 ? -1 : 1;
         });
 

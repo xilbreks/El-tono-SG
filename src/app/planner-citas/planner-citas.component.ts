@@ -114,7 +114,7 @@ export class PlannerCitasComponent implements OnInit {
     let idcita = this.frmAcuerdos.value['idcita'];
     let sacuerdos = this.frmAcuerdos.value['sacuerdos'].trim();
     const payload = {
-      sacuerdos: sacuerdos,
+      acuerdos: sacuerdos,
     }
 
     const ok = await this.appService.actualizarCita(idcita, payload);

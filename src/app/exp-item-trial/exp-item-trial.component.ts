@@ -82,7 +82,7 @@ export class ExpItemTrialComponent implements OnChanges {
     this.lLoading = true;
     this.lstAudiencias = [];
 
-    const audiencias = await this.appService.audienciasPorExpediente(this.expediente.numero);
+    const audiencias = await this.appService.audienciasPorExpediente(this.expediente.idExpediente);
 
     this.lstAudiencias = audiencias;
 
@@ -97,15 +97,15 @@ export class ExpItemTrialComponent implements OnChanges {
     });
   }
 
-  openModalEditAudiencia(audiencia: any, modal: any) {
+  openModalEditAudiencia(audiencia: Partial<Audiencia>, modal: any) {
     this.frmEditAudience.setValue({
-      idaudiencia: audiencia.idaudiencia,
-      sfecha: audiencia.sfecha,
-      shora: audiencia.shora,
-      stipo: audiencia.stipo,
-      sencargados: audiencia.sencargados,
-      sasistente: audiencia.sasistente ? audiencia.sasistente : null,
-      surl: audiencia.surl,
+      idaudiencia: audiencia.idAudiencia,
+      sfecha: audiencia.fecha,
+      shora: audiencia.hora,
+      stipo: audiencia.tipo,
+      sencargados: audiencia.abogado,
+      sasistente: audiencia.asistente,
+      surl: audiencia.url,
     })
 
     this.modalService.open(modal, {
@@ -113,12 +113,12 @@ export class ExpItemTrialComponent implements OnChanges {
     });
   }
 
-  openModalDeleteAudiencia(audiencia: any, modal: any) {
+  openModalDeleteAudiencia(audiencia: Partial<Audiencia>, modal: any) {
     this.frmDeleteAudience.setValue({
-      idaudiencia: audiencia.idaudiencia,
-      sfecha: audiencia.sfecha,
-      shora: audiencia.shora,
-      stipo: audiencia.stipo,
+      idaudiencia: audiencia.idAudiencia,
+      sfecha: audiencia.fecha,
+      shora: audiencia.hora,
+      stipo: audiencia.tipo,
     })
 
     this.modalService.open(modal, {
@@ -133,24 +133,27 @@ export class ExpItemTrialComponent implements OnChanges {
 
     this.lAdding = true;
 
-    let sfecha = this.frmNewAudience.value['sfecha'];
-    const sid = (new Date().getTime()).toString().slice(7);
-    const idaudiencia = [sfecha, sid].join('-');
-    const payload = {
-      idaudiencia: idaudiencia,
-      sexpediente: this.expediente.numero,
-      sespecialidad: this.expediente.especialidad,
-      sdemandante: this.expediente.demandante,
-      sdemandado: this.expediente.demandado,
-      sfecha: this.frmNewAudience.value['sfecha'],
-      shora: this.frmNewAudience.value['shora'],
-      stipo: this.frmNewAudience.value['stipo'].trim(),
-      sencargados: this.frmNewAudience.value['sencargados'].trim(),
-      sasistente: this.frmNewAudience.value['sasistente'].trim(),
-      surl: this.frmNewAudience.value['surl'].trim(),
+    const ahora = Date.now();
+    const letraAleatoria = this.letraAleatoriaAZ();
+    const ID = `ID${ahora}${letraAleatoria}`;
+
+    const payload: Audiencia = {
+      idAudiencia: ID,
+      idExpediente: this.expediente.idExpediente,
+      numeroExpediente: this.expediente.numero,
+      especialidad: this.expediente.especialidad,
+      demandante: this.expediente.demandante,
+      demandado: this.expediente.demandado,
+      fecha: this.frmNewAudience.value['sfecha'],
+      hora: this.frmNewAudience.value['shora'],
+      tipo: this.frmNewAudience.value['stipo'].trim(),
+      abogado: this.frmNewAudience.value['sencargados'].trim(),
+      asistente: this.frmNewAudience.value['sasistente'].trim(),
+      url: this.frmNewAudience.value['surl'].trim(),
+      fechaRegistro: ahora,
     }
 
-    const ok = await this.appService.registrarAudiencia(idaudiencia, payload);
+    const ok = await this.appService.registrarAudiencia(ID, payload);
 
     this.getAudiencias();
     this.modalService.dismissAll();
@@ -162,13 +165,13 @@ export class ExpItemTrialComponent implements OnChanges {
   async editAudiencia() {
     this.lUpdating = true;
     let idaudiencia = this.frmEditAudience.value['idaudiencia'];
-    const payload = {
-      sfecha: this.frmEditAudience.value['sfecha'],
-      shora: this.frmEditAudience.value['shora'],
-      stipo: this.frmEditAudience.value['stipo'].trim(),
-      sencargados: this.frmEditAudience.value['sencargados'].trim(),
-      sasistente: this.frmEditAudience.value['sasistente'].trim(),
-      surl: this.frmEditAudience.value['surl'].trim(),
+    const payload: Partial<Audiencia> = {
+      fecha: this.frmEditAudience.value['sfecha'],
+      hora: this.frmEditAudience.value['shora'],
+      tipo: this.frmEditAudience.value['stipo'].trim(),
+      abogado: this.frmEditAudience.value['sencargados'].trim(),
+      asistente: this.frmEditAudience.value['sasistente'].trim(),
+      url: this.frmEditAudience.value['surl'].trim(),
     }
 
     const ok = await this.appService.actualizarAudiencia(idaudiencia, payload);
@@ -191,6 +194,12 @@ export class ExpItemTrialComponent implements OnChanges {
     this.frmDeleteAudience.reset();
 
     this.lDeleting = false;
+  }
+
+  letraAleatoriaAZ(): string {
+    const codigoA = 'A'.charCodeAt(0); // 65
+    const indice = Math.floor(Math.random() * 26); // 0 a 25
+    return String.fromCharCode(codigoA + indice);
   }
 
   // Cambia de modo

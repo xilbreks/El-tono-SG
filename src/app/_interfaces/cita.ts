@@ -1,16 +1,19 @@
 export interface Cita {
-    idcita: string;
-    sexpediente: string;
-    sespecialidad: string;
-    sdemandante: string;
-    sdemandado: string;
-    scliente: string;
-    sfecha: string;
-    shora: string;
-    stipo: string;
-    sencargados: string;
-    sacuerdos: string;
-    stema: string;
+    idExpediente: string;
+    idCita: string;
+    cliente: string;
+    fecha: string;
+    encargados: string;
+    tema: string;
+    hora: string;
+    tipo: string;
+    acuerdos: string;
+    especialidad: string;
+    demandante: string;
+    demandado: string;
+    numeroExpediente: string;
+    fechaRegistro: number;
+
     // Solo para vista
     sfechauser?: string;
     nombreDia?: string;

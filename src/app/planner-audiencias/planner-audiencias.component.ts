@@ -89,10 +89,10 @@ export class PlannerAudienciasComponent implements OnInit {
     this.lstAudiencias = audiencias;
 
     // Crear las lista filtrando segun area de la audiencia
-    this.lstAudLaboral = this.lstAudiencias.filter(a => a.sespecialidad == 'LABORAL' || a.sespecialidad == 'CONSTITUCIONAL');
-    this.lstAudFamilia = this.lstAudiencias.filter(a => a.sespecialidad == 'FAMILIA');
-    this.lstAudCivil = this.lstAudiencias.filter(a => a.sespecialidad == 'CIVIL');
-    this.lstAudPenal = this.lstAudiencias.filter(a => a.sespecialidad == 'PENAL');
+    this.lstAudLaboral = this.lstAudiencias.filter(a => a.especialidad == 'LABORAL' || a.especialidad == 'CONSTITUCIONAL');
+    this.lstAudFamilia = this.lstAudiencias.filter(a => a.especialidad == 'FAMILIA');
+    this.lstAudCivil = this.lstAudiencias.filter(a => a.especialidad == 'CIVIL');
+    this.lstAudPenal = this.lstAudiencias.filter(a => a.especialidad == 'PENAL');
 
     this.lLoading = false;
   }
