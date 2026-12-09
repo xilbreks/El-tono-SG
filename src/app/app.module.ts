@@ -122,6 +122,7 @@ import {
   bootstrapCheck,
   bootstrapCheckAll,
   bootstrapCheckCircle,
+  bootstrapDiamondHalf,
 } from '@ng-icons/bootstrap-icons';
 
 @NgModule({
@@ -251,6 +252,7 @@ import {
       bootstrapCheck,
       bootstrapCheckAll,
       bootstrapCheckCircle,
+      bootstrapDiamondHalf,
     })
   ]
 })
